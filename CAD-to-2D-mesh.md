@@ -1,0 +1,3 @@
+Once a design has been created in a CAD package, it should be exported as "STEP" file. From experimenting, "STEP" files appear to have a higher success rate compared to "STL" files. This is likely due to how "STL" files differ from "STEP" files.
+
+Once exported as an "STEP", the file should be imported into [GMSH](https://gmsh.info/). Once in GMSH, physical labels need to be assigned to all lines and one to the bottom Z axis surface.
