@@ -6,4 +6,6 @@ Computer Aided Design (CAD) has been around for decades for the creation and mod
 
 Many packages exist and it is down to user discretion which CAD software to use. A personal favourite is [AutoDesk Inventor](https://www.autodesk.co.uk/campaigns/autodesk-inventor) due to the easy of use however it does have substantial costs. The CAD design will be the channels we want to model. In the spiral image below, the channels are square which begin from the centre of the model, spiral and split into two outlets at the end. 
 
+Regardless if ultimately producing a 2D or 3D mesh, the CAD needs to be 3D. The CAD can be converted to 2D later during the Meshio import step. Additionally, it is important to create the sketch on the X-Y axis base and extrude in the Z axis otherwise it can cause problems with the 2D import.
+
 ![3D Spiral Channel](https://github.com/MattH688/BERNAISE/blob/master/documentation/3DSpiral.jpg)
