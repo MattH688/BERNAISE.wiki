@@ -18,7 +18,7 @@ Once [GMSH](https://gmsh.info/) has generated a "MSH", the file needs to be conv
 
 For 2D conversion, there is a [importScript2D.py](https://github.com/MattH688/BERNAISE/blob/master/meshes/importScript2D.py) available. The file will automated the conversion from "MSH" to "XDMF". The script uses [Meshio](https://github.com/nschloe/meshio) to remove the 3D aspects of the "MSH" by removing all Z axis points exceeding 0. Therefore, it is essential models are orientated on the X-Y plane with the extrusion into the Z axis.
 
-The first line of the code imports the "MSH" file we created in either [GMSH](https://gmsh.info/) or [Netgen](https://ngsolve.org/). In this example, the filename was `Spiral3D02.msh`.
+The first line of the code imports the "MSH" file we created in either [GMSH](https://gmsh.info/) or [Netgen](https://ngsolve.org/). In this example, the filename was `Spiral2D.msh`.
 
 `msh = meshio.read("Spiral2D.msh")`
 
