@@ -22,7 +22,7 @@ The first line of the code imports the "MSH" file we created in either [GMSH](ht
 
 `msh = meshio.read("Spiral2D.msh")`
 
-The "triangle" cells signifies the 2D X-Y plane surface. The file is labelled "mesh_Spiral2D.xdmf".
+The "triangle" cells signifies the 2D X-Y plane surface. The file is labelled `mesh_Spiral2D.xdmf`.
 
 `meshio.write("mesh_Spiral2D.xdmf", meshio.Mesh(points=msh.points[:,:2], cells={"triangle": msh.cells["triangle"]}))`
 
