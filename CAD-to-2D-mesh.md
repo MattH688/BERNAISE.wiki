@@ -2,7 +2,7 @@ Once a design has been created in a CAD package, it should be exported as "STEP"
 
 ## GMSH STEP to MSH mesh generation
 
-Once exported as an "STEP", the file should be imported into [GMSH](https://gmsh.info/). Once in GMSH, physical labels need to be assigned to all lines and one to the bottom Z axis surface. Often it helps to save the physical labels to a ".geo" file which is an automated script for importing and setting up files in GMSH.
+Once exported as an "STEP", the file should be imported into [GMSH](https://gmsh.info/). Once in [GMSH](https://gmsh.info/), physical labels need to be assigned to all lines and one to the bottom Z axis surface. Often it helps to save the physical labels to a ".geo" file which is an automated script for importing and setting up files in GMSH.
 
 _Image of GMSH physically labelling_
 
