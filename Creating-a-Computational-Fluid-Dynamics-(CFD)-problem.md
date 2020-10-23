@@ -23,11 +23,11 @@ from common.bcs import Fixed, Pressure, NoSlip
 
 ## Problem Functions
 
-All problems have functions to initialise or change the problem over time. Depending on the problem, functions may need to be changed. The most important function is "[problem()](https://github.com/MattH688/BERNAISE/wiki/_new#problem)" which defines parameters of the problem.
+All problems have functions to initialise or change the problem over time. Depending on the problem, functions may need to be changed. The most important function is "[problem()](https://github.com/MattH688/BERNAISE/wiki/Creating-a-Computational-Fluid-Dynamics-(CFD)-problem#problem)" which defines parameters of the problem.
 
 | Function | Description |
 | --- | --- |
-| [problem()](https://github.com/MattH688/BERNAISE/wiki/_new#problem) | Creates dictionary of all problem parameters |
+| [problem()](https://github.com/MattH688/BERNAISE/wiki/Creating-a-Computational-Fluid-Dynamics-(CFD)-problem#problem) | Creates dictionary of all problem parameters |
 | mesh() | Creates or loads mesh |
 | initialize() | Setting initial states/assumptions for EC/PF/NS |
 | create_bcs() | Creating boundary conditions for the problem |
@@ -97,7 +97,7 @@ A dictionary called "parameters" defined the CFD problem. The example is below f
 
 Some parameters such as `import_mesh` and `scale_factor` are problem specific. In this [example](https://github.com/MattH688/BERNAISE/blob/master/problems/flow_spiral2D.py), they relate to the "XDMF" import. Additional parameters can be found in other examples. It is best practise to adapt a pre-existing [problem](https://github.com/MattH688/BERNAISE/tree/master/problems) to avoid missing parameters important to enforce realistic physics.
 
-Importing meshes in "XDMF" format requires the function [FaceLength()](https://github.com/MattH688/BERNAISE/wiki/_new#facelength) available in [spiral2D](https://github.com/MattH688/BERNAISE/blob/master/problems/flow_spiral2D.py) and [spiral](https://github.com/MattH688/BERNAISE/blob/master/problems/flow_spiral.py) problems. Additionally `import_mesh` (confirming XDMF import), `scale_factor` (converting mesh to metres), `mesh_file` (location of mesh), `subdomains_file` (location of subdomains mesh), `name_Facet` (defining which subdomain to measure), `H`/`HZ` (boundary length) and `Hmin`/`HminZ` (boundary minimum). As mentioned in [CAD to 2D mesh](https://github.com/MattH688/BERNAISE/wiki/CAD-to-2D-mesh) and [CAD to 3D mesh](https://github.com/MattH688/BERNAISE/wiki/CAD-to-2D-mesh), we define the subdomain labels in the `boundaries_Facet` dictionary. It is important `name_Facet` corresponds to a string in the `boundaries_Facet` dictionary. Additionally [mesh()](https://github.com/MattH688/BERNAISE/wiki/_new#mesh) is called within this function to automatically retrieve the `name_Facet` length and minimum of the face to fill `H`/`HZ` and `Hmin`/`HminZ`.
+Importing meshes in "XDMF" format requires the function [FaceLength()](https://github.com/MattH688/BERNAISE/wiki/Creating-a-Computational-Fluid-Dynamics-(CFD)-problem#facelength) available in [spiral2D](https://github.com/MattH688/BERNAISE/blob/master/problems/flow_spiral2D.py) and [spiral](https://github.com/MattH688/BERNAISE/blob/master/problems/flow_spiral.py) problems. Additionally `import_mesh` (confirming XDMF import), `scale_factor` (converting mesh to metres), `mesh_file` (location of mesh), `subdomains_file` (location of subdomains mesh), `name_Facet` (defining which subdomain to measure), `H`/`HZ` (boundary length) and `Hmin`/`HminZ` (boundary minimum). As mentioned in [CAD to 2D mesh](https://github.com/MattH688/BERNAISE/wiki/CAD-to-2D-mesh) and [CAD to 3D mesh](https://github.com/MattH688/BERNAISE/wiki/CAD-to-2D-mesh), we define the subdomain labels in the `boundaries_Facet` dictionary. It is important `name_Facet` corresponds to a string in the `boundaries_Facet` dictionary. Additionally [mesh()](https://github.com/MattH688/BERNAISE/wiki/Creating-a-Computational-Fluid-Dynamics-(CFD)-problem#mesh) is called within this function to automatically retrieve the `name_Facet` length and minimum of the face to fill `H`/`HZ` and `Hmin`/`HminZ`.
 
 Using phase field may require definition of `contact_angle`, `etc` otherwise phase field might not realistically model real world physics.
 
