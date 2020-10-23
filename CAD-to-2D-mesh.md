@@ -10,7 +10,7 @@ _Image of GMSH physically labelling_
 
 The mesh can be exported from `File > Export` menu and choosing "MSH" format from the file type drop down menu.
 
-## Meshio "MSH" to "XDMF" conversion
+## Meshio "MSH" to 2D "XDMF" conversion
 
 Once [GMSH](https://gmsh.info/) has generated a "MSH", the file needs to be converted to "XDMF" for [FEniCS](https://fenicsproject.org/) import using [Meshio](https://github.com/nschloe/meshio). "XDMF" is used due to the performance comparison compared to other mesh file formats (see [Meshio](https://github.com/nschloe/meshio) performance comparison table below).
 
