@@ -7,30 +7,26 @@ Once exported as an "STEP", the file should be imported into [GMSH](https://gmsh
 ![GMSH Physical Labels](https://github.com/MattH688/BERNAISE/blob/master/documentation/GMSHPhysicalGroups.png)
 
 ```
-Merge "Sim3D - Fixed - 25mmSize5mmGap3Spiral200umChannel.stp";
-Physical Surface("1") = {8};
+Merge "Spiral2D.stp";
+Physical Surface("9") = {4};
 //+
-Physical Surface("2") = {1};
+Physical Curve("16") = {16};
 //+
-Physical Surface("3") = {2};
+Physical Curve("15") = {15};
 //+
-Physical Surface("4") = {6};
+Physical Curve("14") = {14};
 //+
-Physical Surface("5") = {5};
+Physical Curve("13") = {13};
 //+
-Physical Surface("6") = {9};
+Physical Curve("12") = {12};
 //+
-Physical Surface("7") = {11};
+Physical Curve("11") = {11};
 //+
-Physical Surface("8") = {7};
+Physical Curve("2") = {2};
 //+
-Physical Surface("9") = {10};
+Physical Curve("8") = {8};
 //+
-Physical Surface("14") = {3};
-//+
-Physical Surface("244") = {4};
-//+
-Physical Volume("14") = {1};
+Physical Curve("9") = {9};
 ```
 
 The mesh can be exported from `File > Export` menu and choosing "MSH" format from the file type drop down menu.
