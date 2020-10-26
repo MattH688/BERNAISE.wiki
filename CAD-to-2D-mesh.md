@@ -2,7 +2,7 @@ Once a design has been created in a CAD package, it should be exported as "STEP"
 
 ## GMSH STEP to MSH mesh generation
 
-Once exported as an "STEP", the file should be imported into [GMSH](https://gmsh.info/). Once in [GMSH](https://gmsh.info/), physical labels need to be assigned to all lines and one to the bottom Z axis surface. Often it helps to save the physical labels to a ".geo" file which is an automated script for importing and setting up files in GMSH. For 2D meshes, all curves on the X-Y plane (Z = 0) and the X-Y plane surface must be labelled. Volume is not required to be labelled in 2D models. For 3D meshes, all surfaces and the volume inside the mesh must be labelled. Curves do not need to be labelled in 3D models.
+Once exported as an "STEP", the file should be imported into [GMSH](https://gmsh.info/). This guide was made based upon GMSH version 4.6.0. Once in [GMSH](https://gmsh.info/), physical labels need to be assigned to all lines and one to the bottom Z axis surface. Often it helps to save the physical labels to a ".geo" file which is an automated script for importing and setting up files in GMSH. For 2D meshes, all curves on the X-Y plane (Z = 0) and the X-Y plane surface must be labelled. Volume is not required to be labelled in 2D models. For 3D meshes, all surfaces and the volume inside the mesh must be labelled. Curves do not need to be labelled in 3D models.
 
 ![GMSH Physical Labels](https://github.com/MattH688/BERNAISE/blob/master/documentation/GMSHPhysicalGroups.png)
 
