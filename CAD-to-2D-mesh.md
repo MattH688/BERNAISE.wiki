@@ -33,7 +33,7 @@ To define the mesh density, go to `Tools > Options` which opens a "Options" pane
 
 ![](https://github.com/MattH688/BERNAISE/blob/master/documentation/GMSHSetDensity.png)
 
-The mesh should be created by selecting 2D or 3D from the left hand menu, for example `Modules > Mesh > 2D`. Once generated, the mesh can be exported by `File > Export` menu and choosing "Mesh - Gmsh MSH - (*.msh)" format from the file type drop down menu with an appropriate name. The MSH file format should be "Version 4 ASCII" but "Version 2 ASCII" should work due to the wide support within [Meshio](https://github.com/nschloe/meshio).
+The mesh should be created by selecting 2D or 3D from the left hand menu, for example `Modules > Mesh > 2D`. Once generated, the mesh can be exported by `File > Export` menu and choosing "Mesh - Gmsh MSH - (*.msh)" format from the file type drop down menu and saved with an appropriate name. The MSH file format should be "Version 4 ASCII" but "Version 2 ASCII" should work due to the wide support within [Meshio](https://github.com/nschloe/meshio).
 
 ## Meshio "MSH" to 2D "XDMF" conversion
 
