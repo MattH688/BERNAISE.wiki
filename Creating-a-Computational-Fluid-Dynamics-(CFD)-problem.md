@@ -30,7 +30,7 @@ All problems have functions to initialise or change the problem over time. Depen
 | [`problem()`](https://github.com/MattH688/BERNAISE/wiki/Creating-a-Computational-Fluid-Dynamics-(CFD)-problem#problem) | Creates dictionary of all problem parameters |
 | [`mesh()`](https://github.com/MattH688/BERNAISE/wiki/Creating-a-Computational-Fluid-Dynamics-(CFD)-problem#mesh) | Creates or loads mesh |
 | `initialize()` | Setting initial states/assumptions for EC/PF/NS |
-| ['create_bcs()'](https://github.com/MattH688/BERNAISE/wiki/Creating-a-Computational-Fluid-Dynamics-(CFD)-problem#create_bcs) | Creating boundary conditions for the problem |
+| [`create_bcs()`](https://github.com/MattH688/BERNAISE/wiki/Creating-a-Computational-Fluid-Dynamics-(CFD)-problem#create_bcs) | Creating boundary conditions for the problem |
 | [`velocity_init()`](https://github.com/MattH688/BERNAISE/wiki/Creating-a-Computational-Fluid-Dynamics-(CFD)-problem#velocity_init) | Defining velocity expression for the problem |
 | tstep_hook() | Ran every time step of the problem |
 | start_hook() | Ran at start of  the problem |
