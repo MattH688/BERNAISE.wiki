@@ -31,10 +31,10 @@ All problems have functions to initialise or change the problem over time. Depen
 | [`mesh()`](https://github.com/MattH688/BERNAISE/wiki/Creating-a-Computational-Fluid-Dynamics-(CFD)-problem#mesh) | Creates or loads mesh |
 | `initialize()` | Setting initial states/assumptions for EC/PF/NS |
 | create_bcs() | Creating boundary conditions for the problem |
-| 'velocity_init()' | Defining velocity expression for the problem |
+| `velocity_init()` | Defining velocity expression for the problem |
 | tstep_hook() | Ran every time step of the problem |
 | start_hook() | Ran at start of  the problem |
-| FaceLength() | Calculates length and minimum of a defined subdomain|
+| [`FaceLength()`](https://github.com/MattH688/BERNAISE/wiki/Creating-a-Computational-Fluid-Dynamics-(CFD)-problem#facelength) | Calculates length and minimum of a defined subdomain|
 | initial_phasefield() | Initial parameter of phase field |
 | pf_mobility() | Manipulation of phase field |
 
@@ -181,7 +181,7 @@ def mesh(mesh_file, subdomains_file, XInflow,
     mpi_barrier()
 ```
 
-The `mesh()` import has two exports using the variable `import_mesh`. If `import_mesh` is true, only the "mesh" is returned and if false, "mesh" and "parameters" important for [assigning `H` and `Hmin`](https://github.com/MattH688/BERNAISE/wiki/Creating-a-Computational-Fluid-Dynamics-(CFD)-problem#problem). The parameters for `H` and `Hmin` are obtained using the `FaceLength()` function which exports both X and Y length and minimum of a defined boundary face.
+The `mesh()` import has two exports using the variable `import_mesh`. If `import_mesh` is true, only the "mesh" is returned and if false, "mesh" and "parameters" important for [assigning `H` and `Hmin`](https://github.com/MattH688/BERNAISE/wiki/Creating-a-Computational-Fluid-Dynamics-(CFD)-problem#problem). The parameters for `H` and `Hmin` are obtained using the [`FaceLength()`](https://github.com/MattH688/BERNAISE/wiki/Creating-a-Computational-Fluid-Dynamics-(CFD)-problem#facelength) function which exports both X and Y length and minimum of a defined boundary face.
 
 ```
     if import_mesh: #Mesh import only if true
