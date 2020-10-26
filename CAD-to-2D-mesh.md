@@ -29,7 +29,7 @@ Physical Curve("8") = {8};
 Physical Curve("9") = {9};
 ```
 
-To define the mesh density, go to `Tools > Options` which opens a "Options" panel and select "Mesh" from the left hand side. Select the "General" tab and min/max element size can be set. The element size is relative to the mesh size. For example, if the mesh is in mm, 0.01 will be 0.01 mm.
+To define the mesh density, go to `Tools > Options` which opens a "Options" panel and select "Mesh" from the left hand side. Select the "General" tab and min/max element size can be set. The element size is relative to the mesh size. For example, if the mesh is in millimetres, 0.01 will be 0.01 millimetres.
 
 ![](https://github.com/MattH688/BERNAISE/blob/master/documentation/GMSHSetDensity.png)
 
