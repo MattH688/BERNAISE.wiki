@@ -29,7 +29,11 @@ Physical Curve("8") = {8};
 Physical Curve("9") = {9};
 ```
 
-The mesh can be exported from `File > Export` menu and choosing "MSH" format from the file type drop down menu.
+To define the mesh density, go to `Tools > Options` which opens a "Options" panel and select "Mesh" from the left hand side. Select the "General" tab and min/max element size can be set. The element size is relative to the mesh size. For example, if the mesh is in mm, 0.01 will be 0.01 mm.
+
+![](https://github.com/MattH688/BERNAISE/blob/master/documentation/GMSHSetDensity.png)
+
+The mesh should be created by selecting 2D or 3D from the left hand menu, for example `Modules > Mesh > 2D`. Once generated, the mesh can be exported by `File > Export` menu and choosing "Mesh - Gmsh MSH - (*.msh)" format from the file type drop down menu with an appropriate name. The MSH file format should be "Version 4 ASCII" but "Version 2 ASCII" should work due to the wide support within [Meshio](https://github.com/nschloe/meshio).
 
 ## Meshio "MSH" to 2D "XDMF" conversion
 
