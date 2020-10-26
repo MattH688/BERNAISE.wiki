@@ -31,7 +31,7 @@ All problems have functions to initialise or change the problem over time. Depen
 | [`mesh()`](https://github.com/MattH688/BERNAISE/wiki/Creating-a-Computational-Fluid-Dynamics-(CFD)-problem#mesh) | Creates or loads mesh |
 | `initialize()` | Setting initial states/assumptions for EC/PF/NS |
 | create_bcs() | Creating boundary conditions for the problem |
-| `velocity_init()` | Defining velocity expression for the problem |
+| [`velocity_init()`](https://github.com/MattH688/BERNAISE/wiki/Creating-a-Computational-Fluid-Dynamics-(CFD)-problem#velocity_init) | Defining velocity expression for the problem |
 | tstep_hook() | Ran every time step of the problem |
 | start_hook() | Ran at start of  the problem |
 | [`FaceLength()`](https://github.com/MattH688/BERNAISE/wiki/Creating-a-Computational-Fluid-Dynamics-(CFD)-problem#facelength) | Calculates length and minimum of a defined subdomain|
@@ -40,7 +40,7 @@ All problems have functions to initialise or change the problem over time. Depen
 
 ### problem()
 
-"problem()" is the most important function of the simulation as it setups and defines all parameters. Typically this is the only part of the code users will change and tailor to a desired problem.
+"problem()" is the most important function of the simulation as it setups as it defines all parameters. Typically this is the only part of the code users will change and tailor to a desired problem.
 
 A dictionary called "parameters" defined the CFD problem. The example is below from the problem [Spiral2D](https://github.com/MattH688/BERNAISE/blob/master/problems/flow_spiral2D.py).
 
@@ -107,7 +107,7 @@ The mesh function has two versions, the FEniCS mesh generation using the Dolfin 
 
 **FEniCS mesh**
 
-FEniCS has some pre-built meshes which can be used to to create rectangles and circles as well as adjusting mesh density. A full list of available meshes can be found in the [FEniCS demos](https://fenicsproject.org/docs/dolfin/1.4.0/python/demo/documented/built-in_meshes/python/documentation.html). The example below was from ["Flow around cylinder"](https://github.com/MattH688/BERNAISE/blob/master/problems/flow_around_cylinder.py) problem which demonstrates how individual meshes can be removed to make more complex meshes. Note the parameters used by `mesh()` function differ between examples but all parameters used by `mesh()` must be defined in [`problem() dictionary`](https://github.com/MattH688/BERNAISE/wiki/Creating-a-Computational-Fluid-Dynamics-(CFD)-problem#problem).
+FEniCS has some pre-built meshes which can be used to to create rectangles and circles as well as adjusting mesh density. A full list of available meshes can be found in the [FEniCS demos](https://fenicsproject.org/docs/dolfin/1.4.0/python/demo/documented/built-in_meshes/python/documentation.html). The example below was from ["Flow around cylinder"](https://github.com/MattH688/BERNAISE/blob/master/problems/flow_around_cylinder.py) problem which demonstrates how individual meshes can be removed to make more complex meshes. Note the parameters used by `mesh()` function differ between examples but all parameters used by `mesh()` must be defined in [`problem()` dictionary](https://github.com/MattH688/BERNAISE/wiki/Creating-a-Computational-Fluid-Dynamics-(CFD)-problem#problem).
 
 | Parameter | Description |
 | --- | --- |
@@ -212,4 +212,159 @@ The `mesh()` import has two exports using the variable `import_mesh`. If `import
 
 ### FaceLength()
 
+`FaceLength()` is a function to obtain the length of and the minimum co-ordinates of a boundary face. This is important when importing a mesh from a CAD and having the script automatically import the dimensions without specifying. Additionally the length and minimum of a face are important to calculate 2D or 3D parabolic flows for modelling realistic inflow (see [`velocity_init()`](https://github.com/MattH688/BERNAISE/wiki/Creating-a-Computational-Fluid-Dynamics-(CFD)-problem#velocity_init)). This compares to [FEniCS mesh (see `mesh()` function)](https://github.com/MattH688/BERNAISE/wiki/Creating-a-Computational-Fluid-Dynamics-(CFD)-problem#mesh) where the mesh is created and boundaries labelled using a class function (see [`flow_around_cylinder.py`)](https://github.com/MattH688/BERNAISE/blob/master/problems/flow_around_cylinder.py). 
+
+| Parameter | Description |
+| --- | --- |
+| `faceNum` | Physical label from subdomain file (See [2D meshes](https://github.com/MattH688/BERNAISE/wiki/CAD-to-2D-mesh#gmsh-step-to-msh-mesh-generation)/[3D meshes](https://github.com/MattH688/BERNAISE/wiki/CAD-to-3D-mesh#meshio-msh-to-3d-xdmf-conversion) |
+| `mesh` | Imported mesh from XDMF using [`mesh()`](https://github.com/MattH688/BERNAISE/wiki/Creating-a-Computational-Fluid-Dynamics-(CFD)-problem#mesh) |
+| `subdomains_file` | XDMF mesh containing subdomains |
+| `dim` | Dimensions of the mesh |
+
+The subdomains file is imported in a similar method in [`mesh()`](https://github.com/MattH688/BERNAISE/wiki/Creating-a-Computational-Fluid-Dynamics-(CFD)-problem#mesh) where the boundary faces are extracted into a `facet_domains`.
+
+```
+    # Import subdomains
+    mvc = df.MeshValueCollection("size_t", mesh, dim-1)
+    with df.XDMFFile(mpi_comm(), subdomains_file) as infile:
+        infile.read(mvc, "name_to_read")
+    facet_domains = df.cpp.mesh.MeshFunctionSizet(mesh, mvc)
+```
+
+The desired boundary face co-ordinates are extracted from all face boundaries imported. Each axis undergoes a length and minimum measure. The "MPI" nomenclature relates to parallelisation of the process but otherwise has no effect on the code.
+
+```
+    for facet_domains in It_facet:
+        for v in df.vertices(facet_domains):
+            X.append(v.point().x())
+            Y.append(v.point().y())
+
+    # Ensure all processes collect co-ords for desired face
+    mpi_barrier()
+
+    # Gather all co-ords to calc length/min
+    X = mpi_gather(X, 0)
+    Y = mpi_gather(Y, 0)
+
+    # Sync all parallel processes for length/min calc
+    mpi_barrier()
+    
+    if mpi_is_root():
+        # Remove empty and combine all arrays
+        X = np.concatenate(X)
+        Y = np.concatenate(Y)
+        # Calculate length and min values
+        xInflowRange = np.ptp(X,axis=0)
+        yInflowRange = np.ptp(Y,axis=0)
+        xInflowMin = np.amin(X)
+        yInflowMin = np.amin(Y)
+
+    # END: Sync all parallel processes for length/min calc
+    mpi_barrier()
+
+    # Broadcast all length/min calc to all nodes used
+    xInflowRange = mpi_bcast(xInflowRange, 0)
+    yInflowRange = mpi_bcast(yInflowRange, 0)
+    xInflowMin = mpi_bcast(xInflowMin, 0)
+    yInflowMin = mpi_bcast(yInflowMin, 0)
+```
+
 ### velocity_init()
+
+This function define the velocity inflow. The parabolic inflow is used to model realistic inflow with high velocity at the centre and dropping off to the boundaries of the intlet. More information is available on the [FEniCS project tutorial](https://fenicsproject.org/pub/tutorial/html/._ftut1009.html).
+
+| Parameter | Description |
+| --- | --- |
+| `H` | Length of boundary face |
+| `inlet_velocity` | Speed of inflow in metres per second |
+| `XY` | If flow is along the X axis or Y axis |
+| `Pos` | Positive or negative along the axis |
+| `XYmin` | Minimum co-ordinate of face on opposite XY axis. Also known as `Hmin`. |
+
+The code is relatively simple where the direction of flow, `XY`, defines the axis which flow enters the mesh on the face. Each co-ordinate along the boundary face is given an initial velocity speed with a 4 times drop-off from the centre reaching 0 m/s at the boundaries of the channel.
+
+```
+    if XY == 0:
+        return df.Expression(
+            ("Pos*4*U*(x[1] - xyMin)*(H-(x[1] - xyMin))/pow(H, 2)", "0.0"),
+            Pos=Pos, H=H, U=inlet_velocity, xyMin = xyMin, degree=degree)
+    else: # if XY == 1
+        return df.Expression(
+            ("0.0", "Pos*4*U*(x[0] - xyMin)*(H-(x[0] - xyMin))/pow(H, 2)"),
+            Pos=Pos, H=H, U=inlet_velocity, xyMin = xyMin, degree=degree)
+```
+To achieve constant flow across an inlet, the expression needs to have a constant inlet velocity, `U`, set for either the X or Y axis. An example is below for the X axis.
+
+```
+return df.Expression(("U","0.0"), U=inlet_velocity, degree=degree)
+```
+
+### create_bcs()
+
+Creating boundaries is important in Navier-Stokes problems to define no slip boundaries, pressure at inlets or outlets as well as flow velocity at the inlet. For phase flow problems, the main boundary condition is the `interface_thickness`. For electrochemistry, the `solutes` are important in defining the diffusion and convection profiles under an electric field. 
+
+| Parameter | Description |
+| --- | --- |
+| `dim` | Length of boundary face |
+| `H` | Length of boundary face |
+| `Hmin` | Minimum co-ordinate of face. |
+| `inlet_velocity` | Speed of inflow in metres per second |
+| `V_0` | Unsure |
+| `solutes` | Unsure |
+| `subdomains_file` | XDMF mesh containing subdomains  |
+| `enable_NS` | Enable Navier-Stokes study |
+| `enable_PF` | Enable Phase flow study |
+| `enable_EC` | Enable Electrochemistry study |
+| `mesh` | XDMF mesh file |
+| `boundaries_Facet` | Dictionary of boundaries names associated to physical labels |
+| `interface_thickness` | Phase flow parameter to control the thickness between both phases |
+
+
+The code first imports all boundary faces to create boundary objects. This converts the boundaries to the same format as the BERANISE FEniCS-derived meshes where the boundaries can be treated the same. Additionally this allows for legacy, non-XDMF meshes to run without major changes to the source code.
+
+```
+    """ The boundaries and boundary conditions are defined here. """
+    mvc = df.MeshValueCollection("size_t", mesh, dim-1) 
+    with df.XDMFFile(subdomains_file) as infile:
+        infile.read(mvc, "name_to_read")
+    facet_domains = df.cpp.mesh.MeshFunctionSizet(mesh, mvc)
+
+    # Re-create boundaries with facet_domain for mesh relevance
+
+    boundaries = dict(
+        inlet = [facet_domains, boundaries_Facet["inlet"]],
+        outletL = [facet_domains, boundaries_Facet["outletL"]],
+        outletR = [facet_domains, boundaries_Facet["outletR"]],
+        wall = [facet_domains, boundaries_Facet["wall"]],
+    )
+
+     # Alocating the boundary dicts
+    bcs = dict()
+    bcs_pointwise = dict()
+    for boundary in boundaries:
+        bcs[boundary] = dict()
+
+```
+
+The next part assigns the body with an expression depending on the problem. The example below explores Navier Stokes flow assigning walls as no slip, outlets as pressure 0 and inlets with a parabolic flow equation defined in [`velocity_init()`](https://github.com/MattH688/BERNAISE/wiki/Creating-a-Computational-Fluid-Dynamics-(CFD)-problem#velocity_init).
+
+```
+    ## Velocity Phase Flow In (Retrieve expression)
+    #
+    #length inlet, water inflow, X/Y, Positive/neg flow along axis
+    velocity_expr = velocity_init(H, inlet_velocity, 0, 1, Hmin) 
+    velocity_in = Fixed(velocity_expr)
+
+    # Pressure set to 0 at outlet
+    pressure_out = Pressure(0.0)
+    # Create NoSlip function for walls
+    noslip = NoSlip() # Fixed((0., 0.)) no difference using either.
+
+    ## Define boundaries
+    #       Note we have two outlets
+    if enable_NS:
+        bcs["inlet"]["u"] = velocity_in # Velocity expression for inflow
+        bcs["outletL"]["p"] = pressure_out # 0 pressure expression for outflow
+        bcs["outletR"]["p"] = pressure_out # 0 pressure expression for outflow
+        bcs["wall"]["u"] = noslip # No slip for walls
+```
