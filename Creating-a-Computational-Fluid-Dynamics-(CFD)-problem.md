@@ -272,7 +272,6 @@ Creating boundaries is important in Navier-Stokes problems to define no slip bou
 | `enable_EC` | Enable Electrochemistry study |
 | `mesh` | XDMF mesh file |
 | `boundaries_Facet` | Dictionary of boundaries names associated to physical labels |
-| `interface_thickness` | Phase flow parameter to control the thickness between both phases |
 
 
 The code first imports all boundary faces to create boundary objects. This converts the boundaries to the same format as the BERANISE FEniCS-derived meshes where the boundaries can be treated the same. Additionally this allows for legacy, non-XDMF meshes to run without major changes to the source code.
