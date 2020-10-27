@@ -1,10 +1,11 @@
-Many Computational Fluid Dynamics (CFD) problems examples exist in the [problems folder](https://github.com/MattH688/BERNAISE/tree/master/problems) from droplet generation (Navier-Stokes (NS)/ Phase Flow (PF)) (TBC), electrochemical manipulation (NS/PF/Electrochemistry (EC)) (TBC) and [microfluidic simulations (NS)](https://github.com/MattH688/BERNAISE/blob/master/problems/flow_spiral.py). When creating a new problem, it is recommended you adapt one of the pre-existing problems available. 
+Many Computational Fluid Dynamics (CFD) problems examples exist in the [problems folder](https://github.com/MattH688/BERNAISE/tree/master/problems) from [droplet generation (Navier-Stokes (NS)/ Phase Flow (PF))](https://github.com/MattH688/BERNAISE/blob/master/problems/flow_focusing.py), electrochemical manipulation (NS/PF/Electrochemistry (EC)) (TBC) and [microfluidic simulations (NS)](https://github.com/MattH688/BERNAISE/blob/master/problems/flow_spiral.py). When creating a new problem, it is recommended you adapt one of the pre-existing problems available. 
 
 A short list of problems are detailed here:
 * [Spiral 2D microfluidic simulation (NS)](https://github.com/MattH688/BERNAISE/blob/master/problems/flow_spiral2D.py)
 * [Spiral 3D microfluidic simulation (NS)](https://github.com/MattH688/BERNAISE/blob/master/problems/flow_spiral.py)
 * [Microfluidic flow around cylinder 2D (NS/PF)](https://github.com/MattH688/BERNAISE/blob/master/problems/flow_around_cylinder_scaled.py)
 * [Flow around cylinder 2D (NS/PF)](https://github.com/MattH688/BERNAISE/blob/master/problems/flow_around_cylinder.py)
+* [Flow focusing 2D microdroplet formation (NS/PF)](https://github.com/MattH688/BERNAISE/blob/master/problems/flow_focusing.py)
 
 ## Setting up a CFD problem
 
