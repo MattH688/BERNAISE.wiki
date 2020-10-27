@@ -24,7 +24,7 @@ As mentioned in [Creating a CFD problem](https://github.com/MattH688/BERNAISE/wi
 | `density` | Density of the two fluids. In NS problems, both values are the same. In PF, the values are either fluid. In kilograms per metre cubed |
 | `viscosity` | Viscosity of the two fluids. In NS problems, both values are the same. In PF, the values are either fluid. In kilograms per metre a second |
 
-In the [flow focusing (NS/PF)](https://github.com/MattH688/BERNAISE/blob/master/problems/flow_focusing.py) example, there are 2 calls to FaceLength() function. This is to retrieve both inlets on the X and Y axis. The both X axis inlets have the same `H`, boundary face length, and `Hmin`, boundary face minimum co-ordinate, so does not need to be called twice. See image below where X axis inlets, North and South (marked with pink triangle), have the same dimensions and on the same axis compared to Y axis inlet, West. 
+In the [flow focusing (NS/PF)](https://github.com/MattH688/BERNAISE/blob/master/problems/flow_focusing.py) example, there are 2 calls to `FaceLength()` function. This is to retrieve both inlets on the X and Y axis. The both X axis inlets have the same `H`, boundary face length, and `Hmin`, boundary face minimum co-ordinate, so does not need to be called twice. See image below where X axis inlets, North and South (marked with pink triangle), have the same dimensions and on the same axis compared to Y axis inlet, West. 
 
 ![](https://github.com/MattH688/BERNAISE/blob/master/documentation/DropletInlets.png)
 
