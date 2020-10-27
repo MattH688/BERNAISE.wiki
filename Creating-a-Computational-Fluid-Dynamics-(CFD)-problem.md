@@ -1,10 +1,10 @@
-Many Computational Fluid Dynamics (CFD) problems examples exist in the [problems folder](https://github.com/MattH688/BERNAISE/tree/master/problems) from droplet generation (TBC), electrochemical manipulation (TBC) and [microfluidic simulations](https://github.com/MattH688/BERNAISE/blob/master/problems/flow_spiral.py). When creating a new problem, it is recommended you adapt one of the pre-existing problems available. 
+Many Computational Fluid Dynamics (CFD) problems examples exist in the [problems folder](https://github.com/MattH688/BERNAISE/tree/master/problems) from droplet generation (Navier-Stokes (NS)/ Phase Flow (PF)) (TBC), electrochemical manipulation (NS/PF/Electrochemistry (EC)) (TBC) and [microfluidic simulations (NS)](https://github.com/MattH688/BERNAISE/blob/master/problems/flow_spiral.py). When creating a new problem, it is recommended you adapt one of the pre-existing problems available. 
 
 A short list of problems are detailed here:
-* [Spiral 2D microfluidic simulation](https://github.com/MattH688/BERNAISE/blob/master/problems/flow_spiral2D.py)
-* [Spiral 3D microfluidic simulation](https://github.com/MattH688/BERNAISE/blob/master/problems/flow_spiral.py)
-* [Microfluidic flow around cylinder with phase flow 2D](https://github.com/MattH688/BERNAISE/blob/master/problems/flow_around_cylinder_scaled.py)
-* [Flow around cylinder with phase flow 2D](https://github.com/MattH688/BERNAISE/blob/master/problems/flow_around_cylinder.py)
+* [Spiral 2D microfluidic simulation (NS)](https://github.com/MattH688/BERNAISE/blob/master/problems/flow_spiral2D.py)
+* [Spiral 3D microfluidic simulation (NS)](https://github.com/MattH688/BERNAISE/blob/master/problems/flow_spiral.py)
+* [Microfluidic flow around cylinder 2D (NS/PF)](https://github.com/MattH688/BERNAISE/blob/master/problems/flow_around_cylinder_scaled.py)
+* [Flow around cylinder 2D (NS/PF)](https://github.com/MattH688/BERNAISE/blob/master/problems/flow_around_cylinder.py)
 
 ## Setting up a CFD problem
 
@@ -16,8 +16,6 @@ import numpy as np
 import os
 from . import *
 from common.io import mpi_is_root, load_mesh, mpi_barrier, mpi_comm, mpi_bcast, mpi_gather
-from common.cmd import MPI_rank
-# from mpi4py import MPI
 from common.bcs import Fixed, Pressure, NoSlip
 ```
 
