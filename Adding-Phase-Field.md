@@ -40,7 +40,7 @@ viscosity=[6.71e-3, 1.003e-3],# Kg/m.s
 
 ### `initialize()`
 
-`initialize()` function allows for assignment of a pre-defined assumption for the problems. Read more in [`initialize()` main](https://github.com/MattH688/BERNAISE/wiki/Creating-a-Computational-Fluid-Dynamics-(CFD)-problem#initialize). In PF problems, the problem assumes an initial start which is '+1' indicating the second values defined in `density` and `viscosity`, see PF [`problem()`](https://github.com/MattH688/BERNAISE/wiki/Adding-Phase-Flow#problem). In the [flow focusing (NS/PF)](https://github.com/MattH688/BERNAISE/blob/master/problems/flow_focusing.py) example, we assign the mesh to be '+1' indicating entirely water fluid where assignment of PF '-1' is made by the inlet. Additionally, Navier-Stokes uses a pre-determined assumption using [`velocity_init`](https://github.com/MattH688/BERNAISE/wiki/Creating-a-Computational-Fluid-Dynamics-(CFD)-problem#velocity_init).
+`initialize()` function allows for assignment of a pre-defined assumption for the problems. Read more in [`initialize()` main](https://github.com/MattH688/BERNAISE/wiki/Creating-a-Computational-Fluid-Dynamics-(CFD)-problem#initialize). In PF problems, the problem assumes an initial start which is '+1' indicating the second values defined in `density` and `viscosity`, see PF [`problem()`](https://github.com/MattH688/BERNAISE/wiki/Adding-Phase-Field#problem). In the [flow focusing (NS/PF)](https://github.com/MattH688/BERNAISE/blob/master/problems/flow_focusing.py) example, we assign the mesh to be '+1' indicating entirely water fluid where assignment of PF '-1' is made by the inlet. Additionally, Navier-Stokes uses a pre-determined assumption using [`velocity_init`](https://github.com/MattH688/BERNAISE/wiki/Creating-a-Computational-Fluid-Dynamics-(CFD)-problem#velocity_init).
 
 ```
     w_init_field = dict()
@@ -87,7 +87,7 @@ Boundaries follow a similar definition as in ['create_bcs()' main](https://githu
 ```
 ### `initial_phasefield()`
 
-The `initial_phasefield()` controls the size and shape of the PF at the beginning of the problem. Often this defines the PF as a droplet in flow as PF entering via an inlet is defined solely by the boundary condition in [`create_bcs`](https://github.com/MattH688/BERNAISE/wiki/Adding-Phase-Flow#create_bcs).
+The `initial_phasefield()` controls the size and shape of the PF at the beginning of the problem. Often this defines the PF as a droplet in flow as PF entering via an inlet is defined solely by the boundary condition in [`create_bcs`](https://github.com/MattH688/BERNAISE/wiki/Adding-Phase-Field#create_bcs).
 
 | Parameter | Description |
 | --- | --- |
