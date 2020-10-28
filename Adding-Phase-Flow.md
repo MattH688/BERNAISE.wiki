@@ -94,6 +94,7 @@ The `initial_phasefield()` controls the size and shape of the PF at the beginnin
 | `x0` | X axis position for centre of PF |
 | `y0` | Y axis position for centre of PF |
 | `rad` | Radius of PF droplet |
+| `eps` | Thickness of interface. Also known as `interface_thickness` |
 | `function_space` | function space used to apply PF on to |
 
 ```
@@ -104,12 +105,11 @@ The `initial_phasefield()` controls the size and shape of the PF at the beginnin
     return phi_init
 ```
 
+### `pf_mobility()`
 
+The PF needs the 3 parameters `interface_thickness`, `surface_tension` and `pf_mobility_coeff` to create a stable state. The `pf_mobility()` allows for finer control of the `pf_mobility_coeff` using `phi` a trial function for PF and `gamma` which is `pf_mobility_coeff` to adapt PF mobility over time as the PF changes. Depending on evolution of the PF problem, the `gamma` may need to be adjusted to increase or decrease diffusion and mobility. In the [flow focusing (NS/PF)](https://github.com/MattH688/BERNAISE/blob/master/problems/flow_focusing.py), `gamma` is returned as `pf_mobility_coeff`.
 
-def pf_mobility(phi, gamma):
-    """ Phase field mobility function. """
-    # return gamma * (phi**2-1.)**2
-    # func = 1.-phi**2 + 0.0001
-    # return 0.75 * gamma * max_value(func, 0.)
-    return gamma
-    # Function to control PF mobility over time. 
+| Parameter | Description |
+| --- | --- |
+| `phi` | Current trial function for PF from simulation |
+| `gamma` | Coefficient to stabilise PF. Also known as `pf_mobility_coeff` |
