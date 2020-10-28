@@ -1,6 +1,6 @@
-Phase flow models two immiscible fluids where flow (Navier-Stokes) and electrochemistry can be implemented alongside. The fluid properties vary significantly across the interface where contact angle and wetted walls affect phase field evolution over time. An example in microfluidics is [creation of oil in water droplets](https://github.com/MattH688/BERNAISE/blob/master/problems/flow_focusing.py). Adding Phase Flow (PF) to a Navier-Stokes (NS) problem is relatively simple assuming [Creating a CFD problem](https://github.com/MattH688/BERNAISE/wiki/Creating-a-Computational-Fluid-Dynamics-(CFD)-problem) has been followed and support from PF examples such as [flow focusing (NS/PF)](https://github.com/MattH688/BERNAISE/blob/master/problems/flow_focusing.py) and [flow around a cylinder (NS/PF)](https://github.com/MattH688/BERNAISE/blob/master/problems/flow_around_cylinder_scaled.py).
+Phase flield (PF) models two immiscible fluids where flow (Navier-Stokes) and electrochemistry can be implemented alongside. The fluid properties vary significantly across the interface where contact angle and wetted walls affect PF evolution over time. An example in microfluidics is [creation of oil in water droplets](https://github.com/MattH688/BERNAISE/blob/master/problems/flow_focusing.py). Adding PF to a Navier-Stokes (NS) problem is relatively simple assuming [Creating a CFD problem](https://github.com/MattH688/BERNAISE/wiki/Creating-a-Computational-Fluid-Dynamics-(CFD)-problem) has been followed and support from PF examples such as [flow focusing (NS/PF)](https://github.com/MattH688/BERNAISE/blob/master/problems/flow_focusing.py) and [flow around a cylinder (NS/PF)](https://github.com/MattH688/BERNAISE/blob/master/problems/flow_around_cylinder_scaled.py).
 
-The difficulties with using PF come when implementing the constants `interface_thickness`, `surface_tension` and `pf_mobility_coeff`. All 3 of the parameters need to be controlled to produce realistic PF conditions. Often `surface_tension` is retrieved from the literature and `interface_thickness` is around half the element size of the mesh. `surface_tension` controls how flexible the interface between the fluids. The interface_thickness controls the size of the scale, -1 and +1, between the two fluids. The remaining parameter, `pf_mobility_coeff`, acts a as stabilisation coefficient to keep the droplet sustained and stops the simulation becoming unstable. If the `pf_mobility_coeff` becomes too low, the phase may never move and if too high, the two fluids diffuse and become indistinguishable. More information is available from [Two-Phase Flow Modelling - Comsol](https://uk.comsol.com/support/knowledgebase/1239). A simple table summarises the effect of each parameter.
+The difficulties with using PF come when implementing the constants `interface_thickness`, `surface_tension` and `pf_mobility_coeff`. All 3 of the parameters need to be controlled to produce realistic PF conditions. Often `surface_tension` is retrieved from the literature and `interface_thickness` is around half the element size of the mesh. `surface_tension` controls how flexible the interface between the fluids. The interface_thickness controls the size of the scalar, -1 and +1, between the two fluids. The remaining parameter, `pf_mobility_coeff`, acts a as stabilisation coefficient to keep the droplet sustained and stops the simulation becoming unstable. If the `pf_mobility_coeff` becomes too low, the phase may never move and if too high, the two fluids diffuse and become indistinguishable. More information is available from [Two-Phase Flow Modelling - Comsol](https://uk.comsol.com/support/knowledgebase/1239).
 
 | Parameter | Increase | Decrease |
 | --- | --- | --- |
@@ -18,9 +18,9 @@ As mentioned in [Creating a CFD problem](https://github.com/MattH688/BERNAISE/wi
 
 | Parameter | Description |
 | --- | --- |
-| `enable_PF` | Enable Phase Flow study |
-| `contact_angle` | Phase flow parameter to control the "wetted wall" boundary conditions |
-| `interface_thickness` | Phase flow parameter to control the thickness between both phases in metres |
+| `enable_PF` | Enable Phase Field study |
+| `contact_angle` | Phase Field parameter to control the "wetted wall" boundary conditions |
+| `interface_thickness` | Phase Field parameter to control the thickness between both phases in metres |
 | `surface_tension` | Surface tension in Newtons per metre |
 | `pf_mobility_coeff` | Important for forming phase liquids. Acts similar to a stabilisation factor |
 | `density` | Density of the two fluids. In NS problems, both values are the same. In PF, the values are either fluid where the first value is '-1' and the second value is '+1'. In kilograms per metre cubed |
@@ -30,7 +30,7 @@ In the [flow focusing (NS/PF)](https://github.com/MattH688/BERNAISE/blob/master/
 
 ![](https://github.com/MattH688/BERNAISE/blob/master/documentation/DropletInlets.png)
 
-In the [flow focusing (NS/PF)](https://github.com/MattH688/BERNAISE/blob/master/problems/flow_focusing.py) demo, we assign phase flow '-1' to be oil (left) and '+1' to be water (right).
+In the [flow focusing (NS/PF)](https://github.com/MattH688/BERNAISE/blob/master/problems/flow_focusing.py) demo, we assign PF '-1' to be oil (left) and '+1' to be water (right).
 
 ```
 #         -1          +1
@@ -40,7 +40,7 @@ viscosity=[6.71e-3, 1.003e-3],# Kg/m.s
 
 ### `initialize()`
 
-`initialize()` function allows for assignment of a pre-defined assumption for the problems. Read more in [`initialize()` main](https://github.com/MattH688/BERNAISE/wiki/Creating-a-Computational-Fluid-Dynamics-(CFD)-problem#initialize). In PF problems, the problem assumes an initial start which is '+1' indicating the second values defined in `density` and `viscosity`, see PF [`problem()`](https://github.com/MattH688/BERNAISE/wiki/Adding-Phase-Flow#problem). In the [flow focusing (NS/PF)](https://github.com/MattH688/BERNAISE/blob/master/problems/flow_focusing.py) example, we assign the mesh to be '+1' indicating entirely water fluid where assignment of PF '-1' is made by the inlet. Additionally, Navier-Stokes is uses a pre-determined assumption using [`velocity_init`](https://github.com/MattH688/BERNAISE/wiki/Creating-a-Computational-Fluid-Dynamics-(CFD)-problem#velocity_init).
+`initialize()` function allows for assignment of a pre-defined assumption for the problems. Read more in [`initialize()` main](https://github.com/MattH688/BERNAISE/wiki/Creating-a-Computational-Fluid-Dynamics-(CFD)-problem#initialize). In PF problems, the problem assumes an initial start which is '+1' indicating the second values defined in `density` and `viscosity`, see PF [`problem()`](https://github.com/MattH688/BERNAISE/wiki/Adding-Phase-Flow#problem). In the [flow focusing (NS/PF)](https://github.com/MattH688/BERNAISE/blob/master/problems/flow_focusing.py) example, we assign the mesh to be '+1' indicating entirely water fluid where assignment of PF '-1' is made by the inlet. Additionally, Navier-Stokes uses a pre-determined assumption using [`velocity_init`](https://github.com/MattH688/BERNAISE/wiki/Creating-a-Computational-Fluid-Dynamics-(CFD)-problem#velocity_init).
 
 ```
     w_init_field = dict()
