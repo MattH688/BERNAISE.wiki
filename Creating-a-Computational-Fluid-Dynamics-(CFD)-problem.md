@@ -1,4 +1,4 @@
-Many Computational Fluid Dynamics (CFD) problems examples exist in the [problems folder](https://github.com/MattH688/BERNAISE/tree/master/problems) from [droplet generation (Navier-Stokes (NS)/ Phase Flow (PF))](https://github.com/MattH688/BERNAISE/blob/master/problems/flow_focusing.py), electrochemical manipulation (NS/PF/Electrochemistry (EC)) (TBC) and [microfluidic simulations (NS)](https://github.com/MattH688/BERNAISE/blob/master/problems/flow_spiral.py). When creating a new problem, it is recommended you adapt one of the pre-existing problems available. 
+Many Computational Fluid Dynamics (CFD) problems examples exist in the [problems folder](https://github.com/MattH688/BERNAISE/tree/master/problems) from [droplet generation (Navier-Stokes (NS)/ Phase Field (PF))](https://github.com/MattH688/BERNAISE/blob/master/problems/flow_focusing.py), electrochemical manipulation (NS/PF/Electrochemistry (EC)) (TBC) and [microfluidic simulations (NS)](https://github.com/MattH688/BERNAISE/blob/master/problems/flow_spiral.py). When creating a new problem, it is recommended you adapt one of the pre-existing problems available. 
 
 A short list of problems are detailed here:
 * [Spiral 2D microfluidic simulation (NS)](https://github.com/MattH688/BERNAISE/blob/master/problems/flow_spiral2D.py)
@@ -9,7 +9,7 @@ A short list of problems are detailed here:
 
 ## Setting up a CFD problem
 
-All scripts must have `import dolfin as df` as this imports the [FEniCS](https://fenicsproject.org/) backend. The packages after are highly recommended but might differ between [problems](https://github.com/MattH688/BERNAISE/tree/master/problems). Most scripts begin with importing [numpy](https://numpy.org/), various [MPI related parallelisation functions](https://mpitutorial.com/tutorials/mpi-introduction/) and pre-defined conditions such as "Pressure" and "NoSlip". This is page is aimed towards a Navier-Stokes problem, see Adding Phase Flow and Adding Electrochemistry for problem specific parameters. 
+All scripts must have `import dolfin as df` as this imports the [FEniCS](https://fenicsproject.org/) backend. The packages after are highly recommended but might differ between [problems](https://github.com/MattH688/BERNAISE/tree/master/problems). Most scripts begin with importing [numpy](https://numpy.org/), various [MPI related parallelisation functions](https://mpitutorial.com/tutorials/mpi-introduction/) and pre-defined conditions such as "Pressure" and "NoSlip". This is page is aimed towards a Navier-Stokes problem, see [Adding Phase Field](https://github.com/MattH688/BERNAISE/wiki/Adding-Phase-Field) and Adding Electrochemistry (TBC) for problem specific parameters. 
 
 ```
 import dolfin as df
@@ -36,8 +36,8 @@ All problems have functions to initialise or change the problem over time. Depen
 | [`start_hook()`](https://github.com/MattH688/BERNAISE/wiki/Creating-a-Computational-Fluid-Dynamics-(CFD)-problem#start_hook) | Ran at start of  the problem |
 
 <!--
-| initial_phasefield() | Initial parameter of phase field |
-| pf_mobility() | Manipulation of phase field |
+| initial_phasefield() | Initial parameter of Phase Field |
+| pf_mobility() | Manipulation of Phase Field |
 -->
 ### `problem()`
 
@@ -65,7 +65,7 @@ A dictionary called `parameters` defined the CFD problem. The example is below f
         dt=0.0015/factor, # s Time steps
         t_0=0., # s Start time
         T=8., # s Total time
-        solutes=solutes, # I believe are electrochem (EC)/phase field (PF) related
+        solutes=solutes, # I believe are electrochemistry (EC) related
         base_elements=base_elements, # Basic "CG"/"Lagrange" function space
         #
         H=0.41, # Length of inlet (Updated in "faceLength")
@@ -96,7 +96,7 @@ A dictionary called `parameters` defined the CFD problem. The example is below f
                             }
 ```
 
-Some parameters such as `import_mesh` and `scale_factor` are problem specific. In this [example](https://github.com/MattH688/BERNAISE/blob/master/problems/flow_spiral2D.py), they relate to the "XDMF" import. Additional parameters and or classes can be found in other examples for defining meshes and mesh boundaries to other problem specific parameters. It is best practise to adapt a pre-existing [problem](https://github.com/MattH688/BERNAISE/tree/master/problems) to avoid missing parameters important to enforce realistic physics. These parameters are explored further in [`mesh()`](https://github.com/MattH688/BERNAISE/wiki/Creating-a-Computational-Fluid-Dynamics-(CFD)-problem#mesh) for FEniCS or "XDMF" mesh import and problem specific values in Adding Phase Flow(TBC) and Adding Electrochemistry(TBC) problems.
+Some parameters such as `import_mesh` and `scale_factor` are problem specific. In this [example](https://github.com/MattH688/BERNAISE/blob/master/problems/flow_spiral2D.py), they relate to the "XDMF" import. Additional parameters and or classes can be found in other examples for defining meshes and mesh boundaries to other problem specific parameters. It is best practise to adapt a pre-existing [problem](https://github.com/MattH688/BERNAISE/tree/master/problems) to avoid missing parameters important to enforce realistic physics. These parameters are explored further in [`mesh()`](https://github.com/MattH688/BERNAISE/wiki/Creating-a-Computational-Fluid-Dynamics-(CFD)-problem#mesh) for FEniCS or "XDMF" mesh import and problem specific values in [Adding Phase Field](https://github.com/MattH688/BERNAISE/wiki/Adding-Phase-Field) and Adding Electrochemistry (TBC) problems.
 <!--
 
 Importing meshes in "XDMF" format requires the function [FaceLength()](https://github.com/MattH688/BERNAISE/wiki/Creating-a-Computational-Fluid-Dynamics-(CFD)-problem#facelength) available in [spiral2D for 2D](https://github.com/MattH688/BERNAISE/blob/master/problems/flow_spiral2D.py) and [spiral for 3D](https://github.com/MattH688/BERNAISE/blob/master/problems/flow_spiral.py) problems. Additional parameters are required in the dictionary summarised in the table below. See [`mesh()`](https://github.com/MattH688/BERNAISE/wiki/Creating-a-Computational-Fluid-Dynamics-(CFD)-problem#mesh) for differences between 'FEniCS mesh' and '"XDMF" mesh'.
@@ -237,7 +237,7 @@ The `initialize()` function allows for assignment of a pre-defined assumption fo
 | `field_to_subspace` | Where the assumption is assigned to before entering a dictionary |
 | `inlet_velocity` | Speed of inflow in metres per second |
 | `enable_NS` | Enable Navier-Stokes study |
-| `enable_PF` | Enable Phase flow study |
+| `enable_PF` | Enable Phase Field study |
 | `enable_EC` | Enable Electrochemistry study |
 
 ["Flow around cylinder"](https://github.com/MattH688/BERNAISE/blob/master/problems/flow_spiral2D.py) is an example of a complex mesh which does not work well with the pre-defined assumption. The assumption fails due to the spiral nature where flow reaches unrealistic flow rates exceeding the boundary face due to the velocity expression defined in [`velocity_init()`](https://github.com/MattH688/BERNAISE/wiki/Creating-a-Computational-Fluid-Dynamics-(CFD)-problem#velocity_init). The assumption can be changed but the simulation worked adequately without.
@@ -256,7 +256,7 @@ The `initialize()` function allows for assignment of a pre-defined assumption fo
 
 ### `create_bcs()`
 
-Creating boundaries is important in Navier-Stokes problems to define no slip boundaries, pressure at inlets or outlets as well as flow velocity at the inlet. For phase flow problems, the main boundary condition is the `interface_thickness`. For electrochemistry, the `solutes` are important in defining the diffusion and convection profiles under an electric field. 
+Creating boundaries is important in Navier-Stokes problems to define no slip boundaries, pressure at inlets or outlets as well as flow velocity at the inlet. For phase Field problems, the main boundary condition is the `interface_thickness`. For electrochemistry, the `solutes` are important in defining the diffusion and convection profiles under an electric field. 
 
 | Parameter | Description |
 | --- | --- |
@@ -268,7 +268,7 @@ Creating boundaries is important in Navier-Stokes problems to define no slip bou
 | `solutes` | Unsure |
 | `subdomains_file` | XDMF mesh containing subdomains  |
 | `enable_NS` | Enable Navier-Stokes study |
-| `enable_PF` | Enable Phase flow study |
+| `enable_PF` | Enable Phase Field study |
 | `enable_EC` | Enable Electrochemistry study |
 | `mesh` | XDMF mesh file |
 | `boundaries_Facet` | Dictionary of boundaries names associated to physical labels |
@@ -303,7 +303,7 @@ The code first imports all boundary faces to create boundary objects. This conve
 The next part assigns the body with an expression depending on the problem. The example below explores Navier Stokes flow assigning walls as no slip, outlets as pressure 0 and inlets with a parabolic flow equation defined in [`velocity_init()`](https://github.com/MattH688/BERNAISE/wiki/Creating-a-Computational-Fluid-Dynamics-(CFD)-problem#velocity_init).
 
 ```
-    ## Velocity Phase Flow In (Retrieve expression)
+    ## Velocity Phase Field In (Retrieve expression)
     #
     #length inlet, water inflow, X/Y, Positive/neg flow along axis
     velocity_expr = velocity_init(H, inlet_velocity, 0, 1, Hmin) 
