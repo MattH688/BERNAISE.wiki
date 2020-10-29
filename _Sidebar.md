@@ -4,4 +4,4 @@
   * [CAD to 2D mesh](https://github.com/MattH688/BERNAISE/wiki/CAD-to-2D-mesh)
   * [CAD to 3D mesh](https://github.com/MattH688/BERNAISE/wiki/CAD-to-3D-mesh)
 * [Creating a Computational Fluid Dynamics (CFD) problem](https://github.com/MattH688/BERNAISE/wiki/Creating-a-Computational-Fluid-Dynamics-(CFD)-problem)
-  * [Adding Phase Flow](https://github.com/MattH688/BERNAISE/wiki/Adding-Phase-Flow)
+  * [Adding Phase Field](https://github.com/MattH688/BERNAISE/wiki/Adding-Phase-Field)
