@@ -6,3 +6,4 @@
   * [CAD to 3D mesh](https://github.com/MattH688/BERNAISE/wiki/CAD-to-3D-mesh)
 * [Creating a Computational Fluid Dynamics (CFD) problem](https://github.com/MattH688/BERNAISE/wiki/Creating-a-Computational-Fluid-Dynamics-(CFD)-problem)
   * [Adding Phase Field](https://github.com/MattH688/BERNAISE/wiki/Adding-Phase-Field)
+  * [Adding Electrochemistry (WIP)](https://github.com/MattH688/BERNAISE/wiki/Adding-Electrochemistry)
