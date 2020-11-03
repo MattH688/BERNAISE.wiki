@@ -76,7 +76,7 @@ A dictionary called `parameters` defined the CFD problem. The example is below f
         # Simulation parameters
         grav_const=0.0, # 0 gravity as microfluidic
         inlet_velocity=-1.5, # m/s (Negative due to -x inflow direction)
-        V_0=0., # Unsure
+        V_0=0., # Initial electric field state - EC related
         #
         # Fluid parameters (Water at 22C)
         density=[998.2, 998.2], # Kg/m3
