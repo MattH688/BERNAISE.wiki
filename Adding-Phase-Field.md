@@ -12,7 +12,7 @@ If the parameters do not create a solution, the mesh may required higher element
 
 ![](https://github.com/MattH688/BERNAISE/blob/master/documentation/TanHPlotPF.png)
 
-### `Problem()`
+### `problem()`
 
 As mentioned in [Creating a CFD problem](https://github.com/MattH688/BERNAISE/wiki/Creating-a-Computational-Fluid-Dynamics-(CFD)-problem), the most important function is [`problem()`](https://github.com/MattH688/BERNAISE/wiki/Creating-a-Computational-Fluid-Dynamics-(CFD)-problem#problem). This function contains a dictionary called `parameters` which needs the following amended or added...
 
