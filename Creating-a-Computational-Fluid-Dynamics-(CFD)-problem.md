@@ -80,7 +80,7 @@ A dictionary called `parameters` defined the CFD problem. The example is below f
         #
         # Fluid parameters (Water at 22C)
         density=[998.2, 998.2], # Kg/m3
-        viscosity=[1.003e-3, 1.003e-3], # Kg/m.s kinematic viscosity
+        viscosity=[1.003e-3, 1.003e-3], # Pa.s dynamic viscosity
         permittivity=[1., 1.], # EC?
         #
         # Solver parameters
