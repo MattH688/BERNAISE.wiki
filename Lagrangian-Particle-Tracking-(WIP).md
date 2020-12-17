@@ -12,6 +12,8 @@ The easiest method to implement a custom [ParaView LPT](https://blog.kitware.com
 
 I edited the formula to have a relaxation factor, drag force and lift. Additionally, I adjusted the buoyancy / gravity force to be more appropriate for particle microparticle suspension.
 
+Lagrangian Particle Movement <img src="https://render.githubusercontent.com/render/math?math== (u - u_p) * \frac{1}{\textrm{relax}} * \frac{\textrm{Drag} * \textrm{reynolds}}{24} %2B \textrm{Net Inertial Lift Force} - \textrm{Buoyancy / Gravity Constant}">
+
 Relax = <img src="https://render.githubusercontent.com/render/math?math=\frac{\rho_{f} * Di_{p}}{18 * \mu}">
 
 Drag = <img src="https://render.githubusercontent.com/render/math?math=1.0 %2B 0.15 * \textrm{reynolds}^{0.687}">
@@ -20,4 +22,4 @@ Net Inertial Lift Force = <img src="https://render.githubusercontent.com/render/
 
 Buoyancy / gravity constant = <img src="https://render.githubusercontent.com/render/math?math=\frac{\rho_{p} - \rho_{f}}{\rho_{p}} * g">
 
-Where reynolds is <img src="https://render.githubusercontent.com/render/math?math=\frac{\rho_{f} * Di_{p} * u_{rel}}{\mu}">; <img src="https://render.githubusercontent.com/render/math?math=u_{rel}"> is relative particle velocity; <img src="https://render.githubusercontent.com/render/math?math=\rho_{f}"> and <img src="https://render.githubusercontent.com/render/math?math=\rho_{p}"> are flow and particle density; <img src="https://render.githubusercontent.com/render/math?math=\mu"> is flow dynamic viscosity; <img src="https://render.githubusercontent.com/render/math?math=Di_{p}"> is particle diameter; <img src="https://render.githubusercontent.com/render/math?math=H"> is hydrodynamic diameter of the channel <img src="https://render.githubusercontent.com/render/math?math=\frac{2 * w * h}{w + h}"> where w is width and h is height; <img src="https://render.githubusercontent.com/render/math?math=f_{l}"> is the lift force constant which is on average 0.5 for microfluidic channels; 
+Where a particles reynolds number is <img src="https://render.githubusercontent.com/render/math?math=\frac{\rho_{f} * Di_{p} * (u - u_p)}{\mu}">; <img src="https://render.githubusercontent.com/render/math?math=\rho_{f}"> and <img src="https://render.githubusercontent.com/render/math?math=\rho_{p}"> are flow and particle density; <img src="https://render.githubusercontent.com/render/math?math=\mu"> is flow dynamic viscosity; <img src="https://render.githubusercontent.com/render/math?math=Di_{p}"> is particle diameter; <img src="https://render.githubusercontent.com/render/math?math=H"> is hydrodynamic diameter of the channel <img src="https://render.githubusercontent.com/render/math?math=\frac{2 * w * h}{w + h}"> where w is width and h is height; <img src="https://render.githubusercontent.com/render/math?math=f_{l}"> is the lift force constant which is on average 0.5 for microfluidic channels.
